@@ -90,6 +90,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}
 .contact-form button{justify-self:start;background:var(--accent);color:var(--accent-ink);border:0;font:inherit;font-weight:800;padding:14px 26px;border-radius:13px;cursor:pointer}
 .form-note{color:var(--muted);font-size:15px}
+.flagship{border-radius:28px;overflow:hidden;margin-top:34px;background:var(--hero);color:var(--hero-ink);box-shadow:var(--shadow)}
+.flagship img{width:100%;height:auto;display:block;aspect-ratio:16/8;object-fit:cover}
+.flagship .body{padding:34px clamp(22px,4vw,44px) 40px}
+.flagship h2{color:#fff;font-size:clamp(34px,5.4vw,54px)}
+.flagship p{color:var(--hero-muted);font-size:19.5px;max-width:46em}
+.flagship .receipt{background:rgba(242,245,238,.08);border-color:rgba(242,245,238,.3);color:var(--hero-ink)}
+.flagship a{color:var(--glow);font-weight:800;text-decoration:none}
+.flagship a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.flagship img{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -97,7 +107,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <nav aria-label="Main"><div class="wrap">
 <a class="brand" href="#top">Natures <span>Balance</span> LLC</a>
 <div class="links">
-<a href="#governor">Governor</a><a href="#tools">Products</a><a href="#designs">Designs</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#rete">Rete</a><a href="#greypurgy">GreyPurgy</a><a href="#governor">Governor</a><a href="#tools">Products</a><a href="#designs">All designs</a><a href="#about">About</a><a href="#contact">Contact</a>
 <a class="cta" href="https://omanmorris.github.io/second-eyes/">Try it free</a>
 </div></div></nav>
 
@@ -106,9 +116,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <div class="wrap">
 <div class="kicker">Natures Balance LLC · Malta, Montana</div>
 <h1>AI proposes.<br><span class="decide">The Governor decides.</span></h1>
-<p class="lede">I'm Roman Morris, AI expert and founder of Natures Balance LLC. I build software that checks the math, catches the scam, and shows its receipts — and I design the machines that come next. Every tool gets a second set of eyes.</p>
-<a class="btn" href="https://omanmorris.github.io/second-eyes/">Try Second Eyes — free, 10 seconds</a>
-<a class="btn ghost" href="#proof">See the proof</a>
+<p class="lede">I'm Roman Morris, AI expert and founder of Natures Balance LLC. I build software that checks the math, catches the scam, and shows its receipts — and I design the machines that come next: the <strong>Rete Engine</strong>, <strong>GreyPurgy</strong> wildfire drones, <strong>EcoDam</strong> rivers. Every tool gets a second set of eyes.</p>
+<a class="btn" href="#rete">Meet the Rete Engine</a>
+<a class="btn ghost" href="#greypurgy">GreyPurgy wildfire drones</a>
+<a class="btn ghost" href="https://omanmorris.github.io/second-eyes/">Try Second Eyes — free</a>
 <div class="hero-note">No account. No install. Click and it pops up ready on your phone.</div>
 </div></header>
 
@@ -122,6 +133,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </div></div>
 
 <main class="wrap">
+
+<section id="rete" aria-label="Rete Engine">
+<article class="flagship reveal">
+<img src="assets/rete-poster.jpg" alt="Rete Engine concept film still — a Montana home powered with no lines" loading="lazy">
+<div class="body">
+<span class="tag design">Flagship design · Design stage — not built yet</span>
+<h2>The Rete Engine</h2>
+<p>A generator design assembled from proven parts in a new order — novelty lives in the assembly, never the parts. The honest status, plain: <strong>design-stage, zero bench watts claimed, alpha unproven and expected zero</strong> until the bench test settles it.</p>
+<p>That test is the whole point, and it is cheap to run: a force gauge, a calibrated load, input metering, and a <strong>magnets-removed null test</strong> — if the effect survives removing the magnets, it was never the design. Thresholds are written down before the test, three clear runs, and the verdict gets published either way.</p>
+<div class="receipt">Planning force 8 N (3–12 N plausible; an earlier 25 N figure was withdrawn) · Tier-0 bench ≈ $1,200–3,500 · alpha verdict inside 90 days of funding · fail-safe: controlled environment only, kill switch in natural settings</div>
+<p>Estimates are arithmetic, not promised watts. Once built, it can be upgraded — that is design intent, not a claim. What funding buys is the visual proof: the bench, the gauge, the receipts.</p>
+<p><a href="#contact">Fund the bench test / partner →</a> · <a href="https://www.youtube.com/@romanmorris6901">Films on YouTube →</a></p>
+</div></article>
+</section>
+
+<section id="greypurgy" aria-label="GreyPurgy">
+<article class="flagship reveal">
+<img src="assets/greypurgy.jpg" alt="GreyPurgy disc drone concept render" loading="lazy">
+<div class="body">
+<span class="tag design">Flagship design · Design stage — not built yet</span>
+<h2>GreyPurgy — wildfire drones that never enter the fire</h2>
+<p>Disc drones that stand off <strong>above the treetops</strong> and lay even, timed pellet coverage. Never into the debris. Never into the fire. Percussion only for fire whirls, and many small units instead of one hero machine.</p>
+<p>Heat-killed lava-and-ash pellets first; nutrients, legumes, and mycorrhiza after cooldown — put the fire down, then feed the ground it burned. Open fork, stated plain: carrier relay versus a littler hub.</p>
+<div class="receipt">Standoff spray · percussion for fire whirls only · many small units · recovery payload after cooldown · design-stage, no flight claims</div>
+<p><a href="#contact">Partner on GreyPurgy →</a> · <a href="https://www.youtube.com/@romanmorris6901">Films on YouTube →</a></p>
+</div></article>
+</section>
 
 <section id="proof">
 <h2>Start here — what needs you?</h2>
@@ -201,7 +239,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <p>Circular lake-and-canopy nodes that harvest flash-flood water, cool and humidify a bounded desert area, and support deep-sand farming under canopy. No claimed rainfall or yields until measured.</p></article>
 <article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Infinity Batteries</h3>
 <p>Per-function power sources with no outlets, cords, or powerlines. Design-stage concept gated on the Rete bench verdict — nothing claimed built.</p></article>
-</div></section>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Field Condenser</h3>
+<p>Collect a field disturbance, condense and reroute it as a beam, collect again — shielding that harvests instead of only suppressing. Testable with spectrum and Wi-Fi throughput, with and without. No watts claimed.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Force Conversion</h3>
+<p>Routing force to a system's own null instead of fighting it head-on — the doctrine under Rete, EcoDam, and the Governor alike.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Water Synthesizer</h3>
+<p>Water systems designed with the flow, not against it — sibling to EcoDam's river work.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Plasma Systems</h3>
+<p>Plasma shaping and propulsion concepts, including plasma centrifugal drone flight — design-stage, mechanism withheld until protection is filed.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Volcano Relief</h3>
+<p>Heat, volcano, and tidal energy relief concepts for Iceland-style terrain — capture written, literature sweep next.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Wave-Powered Ocean Processor</h3>
+<p>Ocean wave energy put to processing work where the waves already are.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>AI Robotics Builders</h3>
+<p>Robotics that build unlike anything on the market, heavy things made movable, governed and receipted, with good humans monitoring as the extra layer.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>The Companion Charm</h3>
+<p>A locked-vault companion for one person only — talk about anything without fear of judgment, truth before and after, good promoted as hard as bad is corrected. Governed by morality and ethics checks.</p></article>
+<article class="card design-card reveal"><span class="tag live">Proven stem</span><h3>JaBri Translator Core</h3>
+<p>The proven stem under all of it: meaning rendered into a chosen surface, built and proof-passed December 2026. Foundation of every build here.</p></article>
+<article class="card design-card reveal"><span class="tag design">Designed, not built</span><h3>Zero-Dot</h3>
+<p>A shell design separate from JaBri — designed, honestly not built, and not a JaBri candidate.</p></article>
+</div>
+<p class="sub" style="margin-top:22px">Mechanisms stay withheld until provisional protection is filed. Design-stage means design-stage — the bench, the pilot, and the receipts decide what graduates.</p>
+</section>
 
 <section id="about">
 <h2>Who's behind this</h2>
