@@ -85,6 +85,11 @@ h2{font-size:clamp(29px,4.4vw,42px);letter-spacing:-.015em;margin:0 0 8px;font-w
 footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:15.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 :focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.contact-form{display:grid;gap:14px;max-width:640px;margin-top:26px}
+.contact-form label{font-weight:750;font-size:16px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}
+.contact-form button{justify-self:start;background:var(--accent);color:var(--accent-ink);border:0;font:inherit;font-weight:800;padding:14px 26px;border-radius:13px;cursor:pointer}
+.form-note{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -92,7 +97,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <nav aria-label="Main"><div class="wrap">
 <a class="brand" href="#top">Natures <span>Balance</span> LLC</a>
 <div class="links">
-<a href="#proof">Proof</a><a href="#tools">Tools</a><a href="#designs">Designs</a><a href="#about">About</a>
+<a href="#governor">Governor</a><a href="#tools">Products</a><a href="#designs">Designs</a><a href="#about">About</a><a href="#contact">Contact</a>
 <a class="cta" href="https://omanmorris.github.io/second-eyes/">Try it free</a>
 </div></div></nav>
 
@@ -101,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <div class="wrap">
 <div class="kicker">Natures Balance LLC · Malta, Montana</div>
 <h1>AI proposes.<br><span class="decide">The Governor decides.</span></h1>
-<p class="lede">I'm Roman Morris. I build software that checks the math, catches the scam, and shows its receipts — and I design the machines that come next. Every tool gets a second set of eyes.</p>
+<p class="lede">I'm Roman Morris, AI expert and founder of Natures Balance LLC. I build software that checks the math, catches the scam, and shows its receipts — and I design the machines that come next. Every tool gets a second set of eyes.</p>
 <a class="btn" href="https://omanmorris.github.io/second-eyes/">Try Second Eyes — free, 10 seconds</a>
 <a class="btn ghost" href="#proof">See the proof</a>
 <div class="hero-note">No account. No install. Click and it pops up ready on your phone.</div>
@@ -110,7 +115,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <div class="proofband" aria-label="Proof numbers"><div class="wrap">
 <div class="stat"><b>300<em>/300</em></b><span>QNX watchdog stops</span></div>
 <div class="stat"><b>121<em>/121</em></b><span>Governor unit tests</span></div>
-<div class="stat"><b>0</b><span>Fuzz violations</span></div>
+<div class="stat"><b>48<em>/48</em></b><span>Governor scenarios</span></div>
+<div class="stat"><b>0 <em>vs 26,861</em></b><span>Fuzz failures, governed vs not</span></div>
 <div class="stat"><b>10 <em>·</em> 33</b><span>Scams convicted · innocents acquitted</span></div>
 <div class="stat"><b>$56</b><span>Quote error caught, sample</span></div>
 </div></div>
@@ -140,8 +146,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <p><a href="https://youtu.be/dBAQHJfJbrE">Watch the 30-second demo →</a></p></article>
 </div></section>
 
+<section id="governor">
+<h2>The Safety Governor — proof, not promises</h2>
+<p class="sub">A deterministic layer outside the model. The AI proposes an action; the Governor decides <strong>ALLOW, CONFIRM, or DENY</strong> in nanoseconds, and every decision leaves a hash receipt anyone can audit. It does not ask the model to behave. It decides.</p>
+<div class="grid">
+<article class="card reveal"><span class="tag live">Proven on QNX 8.0</span>
+<h3>The receipts</h3>
+<div class="receipt">Unit tests 121/121 · Scenarios 48/48 · Watchdog stops 300/300 · Fuzz: 0 governed failures vs 26,861 ungoverned</div>
+<p>Run on real QNX 8.0. A live version in Atlassian Rovo denied a gift-card scam prompt and produced the verifiable receipt.</p>
+<p><a href="https://youtu.be/YoYWJuBNJ-s">Watch the 2:30 demo →</a></p></article>
+<article class="card reveal"><span class="tag live">Open code</span>
+<h3>Check it yourself</h3>
+<p>The Governor code is public. Read the decision logic, run the tests, check the receipts. Verification you can check beats safety you must trust.</p>
+<p><a href="https://github.com/omanmorris/qnx-safety-governor">GitHub repository →</a></p>
+<p><a href="#contact">Talk to us about governing your agents →</a></p></article>
+</div></section>
+
 <section id="tools">
-<h2>Tools you can buy today</h2>
+<h2>Products you can buy today</h2>
 <p class="sub">Private like a tool you own. Guided like a person beside you. 30-day fix-or-refund.</p>
 <div class="grid">
 <article class="card reveal"><img src="assets/quoteaudit-verdict.png" alt="QuoteAudit verdict card showing a caught math error" loading="lazy">
@@ -158,6 +180,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <h3>Ethos Core</h3><p>Your AI ran something. Prove exactly what — with a record that catches tampering.</p>
 <p class="price">$89</p>
 <p><a href="https://morrisman80.gumroad.com/l/jfwyhl">Get Ethos Core</a> · <a href="https://youtu.be/qipYa3QpOS4">30-second demo</a></p></article>
+
+<article class="card eyes reveal"><span class="tag live">Live — free</span>
+<h3>Second Eyes</h3><p>Quote-math checking on your phone: photo, talk, or type. Confirmation before anything is kept, proof you can print, text, or email.</p>
+<p class="price">Free <small>live now, no account</small></p>
+<p><a href="https://omanmorris.github.io/second-eyes/">Open Second Eyes →</a></p></article>
 </div></section>
 
 <section id="designs">
@@ -167,16 +194,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <article class="card design-card reveal"><span class="tag design">Design stage</span><h3>GreyPurgy</h3>
 <p>Wildfire disc drones that stand off above the treetops and spray even, timed coverage. Never into the debris, never into the fire.</p></article>
 <article class="card design-card reveal"><span class="tag design">Design stage</span><h3>EcoDam</h3>
-<p>River management that works with the water's own path instead of fighting it.</p></article>
+<p>River management that works with the water's own path instead of fighting it: no blocking the river, flood control, cleaner water, protected fish bays, and AI monitoring every step. Simulation first, then a controlled area, then the river — only if the receipts say it's right.</p></article>
 <article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Rete Engine</h3>
-<p>A generator design assembled from proven parts in a new order. The bench test decides — alpha unproven until the force gauge says so.</p></article>
+<p>A generator design assembled from proven parts in a new order. The bench test decides — alpha unproven until the force gauge says so, with a magnets-removed null test and results published either way.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Desert Micro-Rainforest</h3>
+<p>Circular lake-and-canopy nodes that harvest flash-flood water, cool and humidify a bounded desert area, and support deep-sand farming under canopy. No claimed rainfall or yields until measured.</p></article>
+<article class="card design-card reveal"><span class="tag design">Design stage</span><h3>Infinity Batteries</h3>
+<p>Per-function power sources with no outlets, cords, or powerlines. Design-stage concept gated on the Rete bench verdict — nothing claimed built.</p></article>
 </div></section>
 
 <section id="about">
 <h2>Who's behind this</h2>
 <div class="bio">
 <div>
-<p><strong>Roman Morris, Malta, Montana.</strong> Self-taught builder; four years of pre-med study in biochemistry and neuroscience. I taught myself to code by building the programs my inventions needed — then proved them until the receipts held.</p>
+<p><strong>Roman Morris, AI expert and founder, Malta, Montana.</strong> Self-taught in computers and programming; four years of university pre-med study in biochemistry and neuroscience, no degree — the receipts are the credential. I taught myself to code by building the programs my inventions needed — then proved them until the receipts held.</p>
 <p>Software funds the physical builds. The endgame is sharing it free once family and planet are covered. Family first, then builds, then planet — nothing living lives without Earth.</p>
 </div>
 <p class="quote">“I don't force things. I use physics and the path of least resistance.”</p>
@@ -190,10 +221,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 </div>
 </section>
 
+<section id="contact">
+<h2>Contact</h2>
+<p class="sub">Products, consulting, funding, or partnership — write it plain and it lands in Roman's inbox. Direct email: <a href="mailto:OmanMorris@gmail.com">OmanMorris@gmail.com</a></p>
+<form class="contact-form" id="contactForm">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Topic<select name="topic">
+<option>Product question</option><option>Consulting / governed AI</option>
+<option>Funding / partnership</option><option>Design-stage projects</option><option>Other</option>
+</select></label>
+<label>Message<textarea name="message" rows="6" required placeholder="What do you need, and what proof would convince you?"></textarea></label>
+<button type="submit">Send via your email app</button>
+<p class="form-note">This opens your own email app addressed to OmanMorris@gmail.com — nothing is stored on this site.</p>
+</form>
+</section>
+
 </main>
 
 <footer><div class="wrap">
-<div><strong>Natures Balance LLC</strong> · Montana entity C1705243 · Malta, MT</div>
+<div><strong>Natures Balance LLC</strong> · Malta, MT · <a href="mailto:OmanMorris@gmail.com">OmanMorris@gmail.com</a></div>
+<div><a href="#governor">Governor</a> · <a href="#tools">Products</a> · <a href="#designs">Designs</a> · <a href="https://github.com/omanmorris">GitHub</a> · <a href="https://www.youtube.com/@romanmorris6901">YouTube</a></div>
 <div>Design-stage work is labeled design stage. Counts shown are test receipts, not marketing.</div>
 </div></footer>
 
@@ -246,6 +293,17 @@ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add(
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
 if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.12});
 els.forEach(function(e){io.observe(e)});
+})();
+// Contact form -> mailto (no server, nothing stored)
+(function(){
+var f=document.getElementById('contactForm');if(!f)return;
+f.addEventListener('submit',function(ev){
+ev.preventDefault();
+var d=new FormData(f);
+var subject='Natures Balance — '+d.get('topic')+' — '+d.get('name');
+var body=d.get('message')+'\n\n— '+d.get('name');
+window.location.href='mailto:OmanMorris@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
 })();
 </script>
 </body>
