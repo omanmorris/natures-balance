@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeMyself&amp;AI — Your clone. Your mirror. Working while you live.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b14;color:#e8eefc}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}
+.badge{display:inline-block;background:#13233f;border:1px solid #2b4a7a;color:#9fc2ff;padding:5px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:16px 0 10px}h1 span{color:#5ee0c0}
+.lede{font-size:19px;color:#b9c7e4;max-width:760px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:26px 0}
+.card{background:#0d1526;border:1px solid #1e2c49;border-radius:18px;padding:20px}
+.card h2{margin:0 0 6px;font-size:20px}.card p{color:#a9bad8;line-height:1.5}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1a2742}
+.tog small{display:block;color:#8496ba}
+button{cursor:pointer;border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:#22345c;color:#cfe0ff}
+button.on{background:#5ee0c0;color:#04231b}
+.big{font-size:17px;padding:14px 26px;background:#5ee0c0;color:#04231b}
+.board{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+.node{background:#101c33;border:1px solid #2b4a7a;border-radius:16px;padding:18px}
+.node b{font-size:19px}.node small{display:block;color:#93a7ca;margin-top:5px;line-height:1.45}
+.arrow{font-size:26px;color:#5ee0c0}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.agent{background:#0a1220;border:1px solid #1e2c49;border-radius:12px;padding:12px;font-size:14px}
+.agent i{display:block;font-style:normal;color:#5ee0c0;margin-top:4px}
+.verdict{font-weight:800;padding:3px 10px;border-radius:999px;font-size:13px}
+.allow{background:#0c3a2c;color:#5ee0c0}.confirm{background:#3d2f08;color:#ffd166}.deny{background:#3d1020;color:#ff8fa3}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1a2742}
+input[type=range]{width:100%}
+.meter{height:12px;background:#16223c;border-radius:999px;overflow:hidden}.meter div{height:100%;background:linear-gradient(90deg,#3b82f6,#5ee0c0);transition:width .4s}
+.hash{font-family:ui-monospace,monospace;font-size:13px;background:#0a1220;padding:12px;border-radius:12px;word-break:break-all;color:#9fc2ff}
+.price{font-size:36px;font-weight:800}.muted{color:#8496ba;font-size:14px;line-height:1.55}
+#log{white-space:pre-line;background:#0a1220;border:1px solid #1e2c49;border-radius:12px;padding:14px;min-height:96px;color:#b9c7e4;line-height:1.6}
+a{color:#5ee0c0}footer{color:#71839f;font-size:13px;margin-top:34px;line-height:1.6}
+.company{background:#0d1526;border:1px solid #2b4a7a;border-radius:18px;padding:22px;margin:26px 0}
+.you{max-width:420px;margin:0 auto;text-align:center;background:linear-gradient(135deg,#123524,#101c33);border:2px solid #5ee0c0;border-radius:18px;padding:18px}
+.you b{font-size:24px}.you small{display:block;color:#b9c7e4;margin-top:5px;line-height:1.5}
+.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.desk{background:#0a1220;border:1px solid #1e2c49;border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.desk:before{content:"";position:absolute;top:0;left:-40%;width:40%;height:3px;background:linear-gradient(90deg,transparent,#5ee0c0,transparent);animation:flow 2.2s linear infinite}
+@keyframes flow{to{left:100%}}
+.desk h3{margin:0 0 4px}.desk .line{color:#5ee0c0;font-size:13px;font-weight:700}
+.desk .task{color:#b9c7e4;line-height:1.5;margin:8px 0}
+.desk button{padding:7px 13px;margin-right:6px}.approve{background:#5ee0c0;color:#04231b}.denybtn{background:#3d1020;color:#ff8fa3}
+.speed{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0}.speed b{font-size:30px;color:#5ee0c0}.speed small{display:block;color:#8496ba}
+#receipts{white-space:pre-line;background:#0a1220;border:1px solid #1e2c49;border-radius:12px;padding:14px;min-height:80px;color:#b9c7e4;line-height:1.6;margin-top:14px}
+@media(max-width:640px){.board{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style></head><body><div class="wrap">
+<span class="badge">DEMO v1 · design-stage · sample data only · nothing leaves this page</span>
+<h1>MeMyself<span>&amp;AI</span></h1>
+<p class="lede">Clone yourself — with permission. Your clone learns you from the data <b>you</b> grant. An eSuM-type mirror on your own hardware keeps it honest. Agents work for the two of them while you go live your life. You sign. Always.</p>
+<button class="big" onclick="runDay()">▶ Run a sample day</button>
+<p class="muted">Interactive demo below. Every name, task, and number is sample data. No account, no upload, no backend.</p>
+
+<div class="grid">
+<section class="card"><h2>1 · Grant your data</h2><p>Nothing is on until you turn it on. Revoke any time — the clone forgets that lane.</p>
+<div id="toggles"></div><p class="muted" id="grantSummary"></p></section>
+
+<section class="card"><h2>2 · The pair that works for you</h2>
+<div class="board">
+<div class="node"><b>🪞 eSuM Mirror</b><small>Lives on your hardware. Holds the anchor copy of who you are. Checks the clone for drift.</small></div>
+<div class="arrow">⇄</div>
+<div class="node"><b>🧬 Your Clone</b><small>Learns your voice, taste, and judgment from granted data. Drafts, plans, negotiates drafts — never signs.</small></div>
+</div>
+<div class="agents" id="agents"></div>
+<p class="muted">Agents take orders from the pair, not from the open internet. Every action lands in a receipt log you can read.</p></section>
+
+<section class="card"><h2>3 · Governor grants</h2><p>The clone proposes. The Governor decides. You set the lines.</p><div id="verdicts"></div></section>
+
+<section class="card"><h2>4 · It learns you over time</h2>
+<p>Drag the timeline. More granted signal + your corrections = a clone that sounds more like you and guesses less.</p>
+<input type="range" id="weeks" min="0" max="52" value="6" oninput="timeline()">
+<p><b id="weekLabel"></b></p><div class="meter"><div id="knowBar"></div></div>
+<p class="muted" id="knowText"></p></section>
+
+<section class="card"><h2>5 · Anchor check</h2><p>If the clone drifts — wrong priming, changed record — the mirror catches it by hash, outside the base system.</p>
+<div class="hash" id="hashBox">anchor: —</div>
+<p><button onclick="anchorCheck(false)">Check anchor</button> <button onclick="anchorCheck(true)">Simulate drift</button></p>
+<p class="muted" id="anchorResult">Sample hashes, computed locally in your browser.</p></section>
+
+<section class="card"><h2>6 · While you live</h2><div id="log">Press “Run a sample day” — watch the pair work a morning you slept through.</div></section>
+</div>
+
+<section class="company"><h2 style="font-size:28px;margin:0 0 6px">7 · Company Mode — a whole company, running fast</h2>
+<p class="muted">Employee desks work in parallel. Every desk is wired by an approval line back to the real you at the center. Routine work inside your grants runs itself (ALLOW). Anything that spends, sends, or commits waits for your tap (CONFIRM). Signing and sharing stay held (DENY). Sample company, sample tasks — design-stage demo.</p>
+<div class="you"><b>🧑 Real You</b><small>The Pilot. Every approval line ends here. AI acts — you sign.</small>
+<div class="speed" style="justify-content:center"><span><b id="speedCount">0</b><small>sample tasks cleared</small></span><span><b id="queueCount">0</b><small>waiting on your tap</small></span><span><b id="heldCount">0</b><small>held by DENY</small></span></div></div>
+<div class="desks" id="desks"></div>
+<div id="receipts">Receipts log — every approval, denial, and auto-run lands here.</div>
+</section>
+
+<h2 style="font-size:30px">Pricing — waitlist first, honest build</h2>
+<div class="grid">
+<section class="card"><h2>Starter Clone</h2><div class="price">$49<span class="muted">/mo target</span></div><p>Clone setup from granted files + calendar, mirror anchor, weekly receipts, you-approve-everything mode.</p></section>
+<section class="card"><h2>Working Clone</h2><div class="price">$149<span class="muted">/mo target</span></div><p>Agents board (research, inbox drafts, scheduling, shopping prep), glasses input lane, Governor grant tuning.</p></section>
+<section class="card"><h2>Concierge Build</h2><div class="price">$1,500<span class="muted"> one-time</span></div><p>We build your pair with you, on your hardware, your data stays yours. Limited slots while design-stage.</p></section>
+</div>
+<p><a class="big" style="display:inline-block;text-decoration:none;border-radius:999px" href="mailto:OmanMorris@gmail.com?subject=MeMyself%26AI%20waitlist&body=I%20want%20a%20clone%20that%20works%20while%20I%20live.%20Tell%20me%20the%20next%20step.">Join the waitlist</a></p>
+<footer>MeMyself&amp;AI by Natures Balance LLC — design-stage demo, Dec 2026. This page collects nothing: toggles, timeline, hashes, and the sample day all run locally with sample data. Target pricing, not a live subscription. The clone never signs, spends, or sends as you without your grant — Pilot doctrine: AI acts, Pilot signs. Meta glasses shown as an optional input lane you grant; no affiliation claimed.</footer>
+</div>
+<script>
+const lanes=[
+["calendar","Calendar","Your schedule teaches it your real priorities",true],
+["files","Files & notes","Your words, your projects, your taste",true],
+["photos","Photos","Places and people you choose to share",false],
+["glasses","Meta glasses","See what you see, only while granted",false],
+["voice","Voice notes","How you actually talk, not how forms talk",true],
+["inbox","Inbox drafts","Reads to draft — never sends as you",false]];
+const tEl=document.getElementById('toggles');let state={};
+lanes.forEach(([id,name,desc,on])=>{state[id]=on;
+ const d=document.createElement('div');d.className='tog';
+ d.innerHTML=`<div><b>${name}</b><small>${desc}</small></div>`;
+ const b=document.createElement('button');b.textContent=on?'GRANTED':'OFF';b.className=on?'on':'';
+ b.onclick=()=>{state[id]=!state[id];b.textContent=state[id]?'GRANTED':'OFF';b.className=state[id]?'on':'';summary();timeline()};
+ d.appendChild(b);tEl.appendChild(d);});
+function summary(){const n=Object.values(state).filter(Boolean).length;
+ document.getElementById('grantSummary').textContent=n?`${n} lane${n>1?'s':''} granted. Clone learns only from these. Revoke = forget.`:'No lanes granted. Clone knows nothing — exactly as it should be.'}
+summary();
+const agents=[["Research","comparing 3 quotes"],["Inbox","2 drafts waiting"],["Calendar","moved dentist, asked first"],["Shopping","prep only, no buy"],["Money watch","flagged a renewal"],["Receipts","hash-chained log"]];
+document.getElementById('agents').innerHTML=agents.map(a=>`<div class="agent"><b>${a[0]}</b><i>${a[1]}</i></div>`).join('');
+const verdicts=[["Draft a reply in your voice","ALLOW","allow"],["Reschedule a meeting","CONFIRM","confirm"],["Spend $200 on gear","CONFIRM","confirm"],["Sign a contract as you","DENY","deny"],["Share your photos","DENY","deny"],["Book the flight you picked","CONFIRM","confirm"]];
+document.getElementById('verdicts').innerHTML=verdicts.map(v=>`<div class="row"><span>${v[0]}</span><span class="verdict ${v[2]}">${v[1]}</span></div>`).join('');
+function timeline(){const w=+document.getElementById('weeks').value;
+ const granted=Object.values(state).filter(Boolean).length;
+ const know=Math.min(97,Math.round(8+w*1.4+granted*4));
+ document.getElementById('weekLabel').textContent=`Week ${w} · clone knows you ~${know}% (sample model)`;
+ document.getElementById('knowBar').style.width=know+'%';
+ document.getElementById('knowText').textContent=w<4?'Early: it asks a lot. That is the point — corrections are training.':w<20?'It drafts in your voice and flags its own guesses. You approve in seconds.':'It runs your routine lanes inside your grants. You handle exceptions and signatures.';}
+timeline();
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function anchorCheck(drift){
+ const base='sample-you: voice, taste, grants v1';
+ const mirror=await sha(base), clone=await sha(drift?base+' + primed wrong':base);
+ document.getElementById('hashBox').textContent=`mirror ${mirror.slice(0,24)}…\nclone  ${clone.slice(0,24)}…`;
+ document.getElementById('anchorResult').textContent=drift?'⚠️ MISMATCH — mirror stops the clone, shows you what changed, re-anchors to your record. No silent drift.':'✅ MATCH — clone is primed on your record. Work continues.';}
+anchorCheck(false);
+const day=["07:00 Clone reads granted calendar: light morning, big call at 10.",
+"07:04 Mirror anchor check ✅ — clone primed on your record.",
+"07:10 Research agent: 3 quotes compared, cheapest is not the one you'd pick — flagged why.",
+"07:22 Inbox agent drafts 2 replies in your voice. Governor: ALLOW draft, CONFIRM send.",
+"07:40 Glasses lane OFF — clone asks instead of guessing what you saw.",
+"08:05 Money watch flags a renewal you'd have missed. No charge made.",
+"08:30 You wake up to receipts, not homework. Two taps: approve, approve."];
+let timer;function runDay(){clearInterval(timer);const log=document.getElementById('log');log.textContent='';let i=0;
+ timer=setInterval(()=>{log.textContent+=day[i]+'\n';i++;if(i>=day.length)clearInterval(timer)},650);}
+// Company Mode — sample desks, every approval line ends at Real You
+const desks=[
+["💼 Sales","Drafted 3 follow-ups in your voice; quote #1042 ready to send","CONFIRM","Send quote #1042 ($1,500 sample)"],
+["🛟 Support","Answered 12 routine tickets from your playbook","ALLOW","Auto-ran inside your grant"],
+["⚙️ Ops","Reordered sample supplies under your $100 lane","ALLOW","Auto-ran inside your grant"],
+["💰 Finance","Invoice #88 paid (sample); renewal flagged, no charge made","CONFIRM","Approve $240 sample renewal"],
+["🔎 Research","Compared 5 vendors; recommends #2, receipts attached","CONFIRM","Approve vendor #2 shortlist"],
+["⚖️ Legal watch","Contract draft reviewed; signature requested by counterparty","DENY","Held — only Real You signs"]];
+let cleared=0,held=0;const receipts=document.getElementById('receipts');
+function receipt(s){receipts.textContent=(receipts.textContent.startsWith('Receipts log')?'':receipts.textContent+'\n')+s;}
+function counts(){document.getElementById('speedCount').textContent=cleared;
+ document.getElementById('queueCount').textContent=document.querySelectorAll('.desk .approve').length;
+ document.getElementById('heldCount').textContent=held;}
+const desksEl=document.getElementById('desks');
+desks.forEach(([name,task,verdict,ask])=>{
+ const d=document.createElement('div');d.className='desk';
+ d.innerHTML=`<h3>${name}</h3><div class="line">— approval line → 🧑 Real You</div><p class="task">${task}</p><span class="verdict ${verdict.toLowerCase()}">${verdict}</span> <span class="muted">${ask}</span>`;
+ if(verdict==='ALLOW'){cleared++;receipt(`✅ ${name}: ALLOW — ${ask.toLowerCase()} (sample)`);}
+ if(verdict==='DENY'){held++;receipt(`⛔ ${name}: DENY — ${ask.toLowerCase()} (sample)`);}
+ if(verdict==='CONFIRM'){
+  const row=document.createElement('p');
+  const ok=document.createElement('button');ok.className='approve';ok.textContent='✔ Approve';
+  const no=document.createElement('button');no.className='denybtn';no.textContent='✖ Deny';
+  ok.onclick=()=>{cleared++;row.innerHTML='<b style="color:#5ee0c0">Approved by Real You ✔</b>';receipt(`✔ ${name}: CONFIRM approved by Real You — ${ask} (sample)`);counts();};
+  no.onclick=()=>{held++;row.innerHTML='<b style="color:#ff8fa3">Denied by Real You ✖ — desk reworks it</b>';receipt(`✖ ${name}: CONFIRM denied by Real You — ${ask} (sample)`);counts();};
+  row.append(ok,no);d.appendChild(row);}
+ desksEl.appendChild(d);});
+counts();
+// Speed counter: sample throughput while desks run in parallel
+setInterval(()=>{cleared++;document.getElementById('speedCount').textContent=cleared;},4000);
+</script></body></html>
