@@ -24,6 +24,20 @@ th{color:var(--acc2)}
 button{background:#1d2a52;color:var(--ink);border:1px solid #35509e;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:1rem;min-height:44px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 #savings{font-weight:700;color:var(--acc)}
+.arch{background:var(--card);border:1px solid #26335e;border-radius:16px;padding:22px;margin:20px 0}
+.cell{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.node{background:#1d2a52;border:1px solid #35509e;border-radius:10px;padding:9px 13px;font-weight:700}
+.arrow{color:var(--acc);font-weight:800}
+.toggle{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.toggle button[aria-pressed="true"]{background:var(--acc);color:#06220f;border-color:var(--acc);font-weight:800}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.mini{background:#0f1730;border:1px solid #26335e;border-radius:12px;padding:12px;font-size:.92rem}
+.mini b{color:var(--acc2);display:block}
+.string{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:14px 0}
+.layer{background:#0f1730;border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:.93rem}
+.layer b{color:var(--acc)}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main class="wrap">
 <span class="pill">Agency-in-a-Box · Natures Balance LLC</span>
@@ -58,6 +72,71 @@ No auto-spam. No fake followers. No surprises.</p>
 </tbody></table>
 <p class="small">Plus what they don't have: Follow-Up Governor, Second Eyes, Ethos audit log, MeMyself&amp;AI company desks.</p>
 
+<h2>How it runs: 10 layers, parallel + series sets</h2>
+<p class="sub">Not 11 tools in a pile. One perfect-sized <b>tool-cell</b>, copied 11 times,
+wired in parallel and in series, grown from one stem — with a clone branch for your brand.</p>
+<div class="arch">
+<h3>One tool-cell — every tool, same shape</h3>
+<div class="cell" aria-label="Tool cell flow">
+<span class="node">Input</span><span class="arrow">→</span>
+<span class="node">Clone desk</span><span class="arrow">→</span>
+<span class="node">Governor verdict</span><span class="arrow">→</span>
+<span class="node">Receipt</span></div>
+<p class="small">Same contract every time: work comes in, your clone desk does it,
+the Governor allows / confirms / denies, and a receipt proves what happened.
+Perfect the cell once — every copy inherits the proof.</p>
+
+<div class="toggle" role="group" aria-label="Architecture view">
+<button id="btn-parallel" aria-pressed="true">Parallel — all 11 at once</button>
+<button id="btn-series" aria-pressed="false">Series — one string, end to end</button>
+</div>
+
+<div id="view-parallel">
+<p><b>Parallel set:</b> all 11 cells run at the same time. Content, posting, partners,
+spam guard, follow-ups — nobody waits in line. If one cell dies, you lose
+<b>1/11 of output, not the whole system</b> — the other ten keep running while we swap the cell.</p>
+<div class="cells">
+<div class="mini"><b>Cell 1</b>Live video</div><div class="mini"><b>Cell 2</b>Scheduler</div>
+<div class="mini"><b>Cell 3</b>Creators</div><div class="mini"><b>Cell 4</b>Authenticity</div>
+<div class="mini"><b>Cell 5</b>Strategy</div><div class="mini"><b>Cell 6</b>Comments</div>
+<div class="mini"><b>Cell 7</b>Spam guard</div><div class="mini"><b>Cell 8</b>Analytics</div>
+<div class="mini"><b>Cell 9</b>UGC reviews</div><div class="mini"><b>Cell 10</b>Affiliates</div>
+<div class="mini"><b>Cell 11</b>Payouts</div>
+</div></div>
+
+<div id="view-series" hidden>
+<p><b>Series string:</b> the same cells chained so work flows through in order —
+each step checked before the next one touches your name.</p>
+<div class="string" aria-label="Series string flow">
+<span class="node">Source</span><span class="arrow">→</span>
+<span class="node">Create</span><span class="arrow">→</span>
+<span class="node">Check</span><span class="arrow">→</span>
+<span class="node">Post</span><span class="arrow">→</span>
+<span class="node">Measure</span><span class="arrow">→</span>
+<span class="node">Follow-up</span></div>
+<p class="small">Parallel for speed. Series for order. Same cells, two wirings —
+that's the set style: bigger machines are counts of units, never redesigns.</p>
+</div>
+
+<h3>The 10 layers under every cell</h3>
+<div class="layers">
+<div class="layer"><b>1 · Vault</b><br>Your data, locked to you</div>
+<div class="layer"><b>2 · JaBri stem</b><br>One proven foundation</div>
+<div class="layer"><b>3 · Clone</b><br>Your brand's branch, learns you</div>
+<div class="layer"><b>4 · eSuM anchor</b><br>Mirror checks for drift</div>
+<div class="layer"><b>5 · Desks</b><br>Specialists per job</div>
+<div class="layer"><b>6 · Governor</b><br>ALLOW / CONFIRM / DENY</div>
+<div class="layer"><b>7 · Receipts</b><br>Hash-chained proof</div>
+<div class="layer"><b>8 · Channels</b><br>IG · TikTok · Shorts · LinkedIn</div>
+<div class="layer"><b>9 · Analytics</b><br>Honest numbers, from source</div>
+<div class="layer"><b>10 · Human tap</b><br>The real you approves</div>
+</div>
+<p class="sub"><b>Clone per client:</b> your branch grows off the same stem — your voice,
+your rules, your vault — never mixed with another brand.
+<b>Scale by adding sets:</b> more brands or more volume = more cells in parallel,
+more strings in series. No rebuild, no re-platform, no $733 dashboard.</p>
+</div>
+
 <h2>Pick your speed</h2>
 <div class="grid">
 <div class="card"><h3>Starter</h3><p class="price">$199<span class="small">/mo</span></p>
@@ -79,4 +158,13 @@ document.getElementById('calc').addEventListener('click',function(){
   document.getElementById('savings').textContent=
     'Starter saves $'+starter.toLocaleString()+'/yr · Growth saves $'+growth.toLocaleString()+'/yr — and the work gets done for you.';
 });
+function showArch(which){
+  var p=which==='parallel';
+  document.getElementById('view-parallel').hidden=!p;
+  document.getElementById('view-series').hidden=p;
+  document.getElementById('btn-parallel').setAttribute('aria-pressed',p?'true':'false');
+  document.getElementById('btn-series').setAttribute('aria-pressed',p?'false':'true');
+}
+document.getElementById('btn-parallel').addEventListener('click',function(){showArch('parallel')});
+document.getElementById('btn-series').addEventListener('click',function(){showArch('series')});
 </script></body></html>
