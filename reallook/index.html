@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RealLook Studio — your photo, a real-looking new scene</title>
+<meta name="description" content="RealLook Studio by Natures Balance: realistic age previews and strength styles from your own photo. AI disclosed, human QA, one-time pricing from $19.">
+<meta property="og:title" content="RealLook Studio — pick an age, see your life preview">
+<meta property="og:description" content="Realistic age transforms and strength styles from your own photo. AI disclosed. Fun preview, not a prediction.">
+<meta property="og:type" content="website"><meta property="og:image" content="samples/01-founder-headshot.webp">
+<link rel="icon" href="samples/01-founder-headshot.webp">
+<style>
+body{font-family:system-ui,sans-serif;background:#0e1117;color:#f2f5f9;margin:0;line-height:1.5}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 70px}h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:10px 0}
+.sub{font-size:21px;color:#b9c7d8;max-width:760px}.accent{color:#ffd26e}.green{color:#7ddcae}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:26px 0}
+.card{background:#1a2130;border:1px solid #2b3650;border-radius:18px;padding:20px}.price{font-size:40px;font-weight:800}
+img.sample{width:100%;border-radius:14px;aspect-ratio:9/14;object-fit:cover}
+label{display:block;margin:12px 0}select,input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3a4763;background:#111827;color:#fff}
+button{background:#ffd26e;color:#161006;border:0;padding:14px 22px;border-radius:12px;font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;background:#0a0d13;padding:16px;border-radius:12px;color:#cfe3d4}
+#preview{max-width:320px;border-radius:14px;display:none;margin-top:12px}.small{color:#93a3b8;font-size:14px}
+a{color:#8ecbff}</style></head><body><div class="wrap">
+<p class="green"><b><a href="../">Natures Balance</a> · AI disclosed · your photo only</b></p>
+<h1>Pick an age.<br>See your life preview.</h1>
+<p class="sub">RealLook Studio — young, old, or the you you're <span class="accent">good at being.</span> Realistic age transforms and strength styles from your own photo. AI disclosed. Fun preview, not a prediction.</p>
+<div class="grid">
+<div><img class="sample" src="samples/age-21.webp" alt="Age 21 AI preview demo" loading="lazy" width="720" height="1280"><p>Age 21</p></div>
+<div><img class="sample" src="samples/00-before-selfie.webp" alt="Now demo selfie" loading="lazy" width="720" height="1280"><p>Now</p></div>
+<div><img class="sample" src="samples/age-55.webp" alt="Age 55 AI preview demo" loading="lazy" width="720" height="1280"><p>Age 55</p></div>
+<div><img class="sample" src="samples/age-78.webp" alt="Age 78 AI preview demo" loading="lazy" width="720" height="1280"><p>Age 78</p></div>
+</div>
+<div class="card"><h2>Age Life Preview</h2>
+<label>Pick an age: <b id="ageVal">55</b><input type="range" id="age" min="18" max="95" value="55"></label>
+<p class="small">Adults only (18–95). Same room, same you — realistic aging, real skin. Picture pack or vertical life-preview video.</p>
+<h2>What are you good at?</h2>
+<label>Your familiar strength<select id="strength">
+<option>building things</option><option>selling / talking to people</option><option>teaching / explaining</option>
+<option>leading / business</option><option>cooking / hosting</option><option>fitness / outdoors</option>
+<option>fixing problems</option><option>caring for people</option></select></label>
+<p id="strengthOut" class="green"></p></div>
+<script>
+const styles={"building things":"Builder Pro — clean jobsite, work shirt, daylight","selling / talking to people":"Closer — bright open-house, blazer, tablet","teaching / explaining":"Teacher-Creator — desk, mic, ring light","leading / business":"Founder — office, blazer, window light","cooking / hosting":"Host — warm restaurant, apron, evening light","fitness / outdoors":"Coach — bright gym / Montana golden hour","fixing problems":"Fixer — workshop-creator desk","caring for people":"Trusted Pro — warm office, approachable light"};
+age.oninput=()=>ageVal.textContent=age.value;
+const upd=()=>strengthOut.textContent="You're good at "+strength.value+" — here's you looking like it. Should-do style: "+styles[strength.value];
+strength.onchange=upd;upd();
+</script>
+<h2>RealLook scenes</h2>
+<p class="sub">Your photo. A <span class="accent">real-looking new scene.</span> Founder headshot, Montana golden hour, creator studio, realtor, contractor, restaurant, coach — same you, believable light, real skin. Not plastic. Not a cartoon filter.</p>
+<p class="small">Demo model below is synthetic. Samples are AI transformations, labeled as such. Launch is concierge: a human QA-checks every set for identity, hands, light and environment before delivery, normally within 24 hours.</p>
+<div class="grid">
+<div><img class="sample" src="samples/00-before-selfie.webp" alt="Before selfie demo" loading="lazy" width="720" height="1280"><p>Before: your selfie</p></div>
+<div><img class="sample" src="samples/01-founder-headshot.webp" alt="Founder headshot AI demo" loading="lazy" width="720" height="1280"><p>Founder headshot</p></div>
+<div><img class="sample" src="samples/02-montana-golden-hour.webp" alt="Montana golden hour AI demo" loading="lazy" width="720" height="1280"><p>Montana golden hour</p></div>
+<div><img class="sample" src="samples/03-creator-studio.webp" alt="Creator studio AI demo" loading="lazy" width="720" height="1280"><p>Creator studio</p></div>
+</div>
+<h2>Pricing — one-time, no subscription trap</h2>
+<div class="grid">
+<div class="card"><h3>Starter</h3><div class="price">$19</div><p>Age preview + 5 looks · 1 scene pack<br>Human QA · 24h delivery</p></div>
+<div class="card"><h3>Creator</h3><div class="price">$39</div><p>Age journey + 20 looks · 4 scenes<br>+ 1 vertical life-preview video for Reels/TikTok/Shorts</p></div>
+<div class="card"><h3>Business</h3><div class="price">$99</div><p>Up to 3 people · brand scenes<br>60 looks + 3 vertical videos</p></div>
+<div class="card"><h3>Custom wrapper</h3><div class="price">$500+</div><p>Your own branded transformation tool for your customers. <b>Need something? Just ask.</b></p></div>
+</div>
+<h2>Build your order</h2>
+<div class="card">
+<label>Your photo (stays in your browser in this demo)<input type="file" id="photo" accept="image/*"></label>
+<img id="preview" alt="Your uploaded preview">
+<label>Scene<select id="preset">
+<option>founder-headshot</option><option>montana-golden-hour</option><option>creator-studio</option>
+<option>realtor-open-house</option><option>contractor-pro</option><option>restaurant-owner</option>
+<option>fitness-coach</option><option>travel-postcard</option></select></label>
+<label>Outfit / notes<input id="notes" placeholder="e.g. dark blazer, keep my glasses"></label>
+<label><input type="checkbox" id="c1" style="width:auto"> This is my photo, or I have the person's permission</label>
+<label><input type="checkbox" id="c2" style="width:auto"> The person is an adult</label>
+<label><input type="checkbox" id="c3" style="width:auto"> I will label it AI-generated when I publish</label>
+<label><input type="checkbox" id="c4" style="width:auto"> Not for ID, impersonation, or pretending to be someone else</label>
+<button id="build">Build my order pack</button>
+<pre id="out">Consent gate first — all four boxes. That's the Governor in the product: no consent, no transformation.</pre>
+<p><a id="mail" href="mailto:OmanMorris@gmail.com?subject=RealLook%20Studio%20order">Email my order to OmanMorris@gmail.com</a></p>
+</div>
+<h2>Things our other programs do that others don't</h2>
+<div class="grid">
+<div class="card"><h3>QuoteAudit $79/$149</h3><p>Checks if a quote's own math is lying. Local, receipts attached.</p></div>
+<div class="card"><h3>Second Eyes — free</h3><p>Quote math on your phone. Nothing kept until you confirm.</p></div>
+<div class="card"><h3>Lead Radar $59</h3><p>Own your lead radar instead of renting public data monthly.</p></div>
+<div class="card"><h3>Ethos Core $89</h3><p>Fail-closed AI: broken audit chain halts execution.</p></div>
+<div class="card"><h3>Follow-Up Governor</h3><p>Missed lead → draft → you approve → receipt. Custom $500/$1,500.</p></div>
+<div class="card"><h3>Custom builds $500–$5,000</h3><p>You bring the problem. We build the tool, tested, with proof. <b>Just ask.</b></p></div>
+</div>
+<p class="small">Safety: own photos / permission only · adults only · AI disclosure required · no celebrity or other-person impersonation · no ID/passport/document photos · no deceptive dating or news use. We can refuse an order that breaks these.</p>
+</div><script>
+const scenes={"founder-headshot":"modern office, soft window light, navy blazer","montana-golden-hour":"prairie fence, mountains, warm sunlight, denim jacket","creator-studio":"desk, microphone, ring-light catchlights","realtor-open-house":"bright staged living room, blazer, tablet","contractor-pro":"jobsite softly blurred, work shirt, daylight","restaurant-owner":"warm restaurant, apron, evening light","fitness-coach":"bright gym softly blurred, athletic top","travel-postcard":"coastal town golden hour, casual jacket"};
+photo.onchange=e=>{const f=e.target.files[0];if(f){preview.src=URL.createObjectURL(f);preview.style.display="block"}};
+build.onclick=()=>{const ok=[c1,c2,c3,c4].every(x=>x.checked);
+ if(!ok){out.textContent="Blocked: consent gate incomplete. Own photo, adult, AI disclosure, no impersonation — all four.";return}
+ const p=preset.value,order={product:"RealLook Studio",preset:p,notes:notes.value,
+ prompt:`Transform the person in my uploaded photo: ${scenes[p]}. Photorealistic, same person same face, natural skin texture, no beauty filter, realistic light and shadows, believable environment, correct hands.`,
+ disclosure:"AI-generated transformation of my own photo; I will label AI on publish."};
+ out.textContent=JSON.stringify(order,null,2);
+ mail.href="mailto:OmanMorris@gmail.com?subject="+encodeURIComponent("RealLook Studio order — "+p)+"&body="+encodeURIComponent(JSON.stringify(order,null,2)+"\n\nI will attach my photo to this email.");};
+</script><section><h2>See it move</h2><p class="sub">Demo videos — synthetic model, AI disclosed.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div><video controls preload="none" poster="samples/01-founder-headshot.webp" style="width:100%;border-radius:16px" src="videos/reallook-demo-vertical.mp4"></video><p>RealLook scenes demo</p></div>
+<div><video controls preload="none" poster="samples/age-55.webp" style="width:100%;border-radius:16px" src="videos/age-life-preview-vertical.mp4"></video><p>Age Life Preview</p></div>
+<div><video controls preload="none" poster="assets/contact-sheet.jpg" style="width:100%;border-radius:16px" src="videos/unique-programs-vertical.mp4"></video><p>Things our other programs do</p></div>
+</div><p><a href="videos/reallook-demo-horizontal.mp4">Watch the horizontal demo (for YouTube / desktop) →</a></p></section><section><h2>Real family. Real filters.</h2><p>One photo → aged preview, blue village, clubhouse cartoon, clean hero. Kids stay kids. AI disclosed.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><img src="family/family-hero-realistic.webp" alt="Family hero AI demo" loading="lazy" width="720" height="963" style="width:100%;border-radius:16px"><img src="family/family-aged-70.webp" alt="Family aged preview AI demo" loading="lazy" width="720" height="963" style="width:100%;border-radius:16px"><img src="family/family-blue-village.webp" alt="Family blue village AI demo" loading="lazy" width="720" height="963" style="width:100%;border-radius:16px"><img src="family/family-clubhouse-cartoon.webp" alt="Family clubhouse cartoon AI demo" loading="lazy" width="720" height="963" style="width:100%;border-radius:16px"></div><video controls preload="none" poster="family/family-hero-realistic.webp" style="width:100%;max-width:420px;border-radius:16px" src="videos/family-filters-vertical.mp4"></video></section><footer class="small" style="max-width:1080px;margin:48px auto 0;padding:0 20px 40px"><p><a href="../">← Natures Balance home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="mailto:OmanMorris@gmail.com?subject=RealLook%20Studio">OmanMorris@gmail.com</a></p>
+<p>RealLook Studio is a concierge service by Natures Balance LLC. Demo model is synthetic; samples are AI transformations, labeled as such.</p></footer>
+</body></html>
